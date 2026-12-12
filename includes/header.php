@@ -8,12 +8,14 @@ require("constants/skills.php");
 
 require('class/userclass.php');
 
-$cardinal->loginSystem();
+if ($cardinal) {
+  $cardinal->loginSystem();
+}
 
 $growl = $myModals = array();
 $success = $warnings = $errors = $info = array();
 
-require("class/paginator.class.php");
+require("../includes/class/paginator.class.php");
 
 require_once('class/taskclass.php');
 
@@ -49,9 +51,14 @@ else {
         $myModal['show'] = true;
       } //!$tutorial['status']
 
-      if ($tutorial['status'] != 1 && !$_POST['skipStep'])
-        eval("tutorial_step_" . $tutorial['step'] . "_check();");
-      elseif ($_POST['nextTutorialStep'] || $_POST['skipStep']) {
+      $functionName = "tutorial_step_" . $tutorial['step'] . "_check";
+      if ($tutorial['status'] != 1 && !$_POST['skipStep']) {
+        if (!function_exists($functionName)) {
+          echo "Undefined required function in tutorial.php: " . $functionName;
+          die();
+        }
+        eval($functionName . "();");
+      } elseif ($_POST['nextTutorialStep'] || $_POST['skipStep']) {
         $tutorial['step']++;
         $uclass->updatePlayer(array(
           'tutorial' => $tutorial['step'] * 10
@@ -145,7 +152,7 @@ else {
 }
 
 
-if ($_SESSION["last_quote"] <= time() - 10 * 60) {
+if ($cardinal && $_SESSION["last_quote"] <= time() - 10 * 60) {
   $_SESSION["last_quote"] = time();
   $quote                  = $db->orderBy("RAND()")->getOne("hacker_quotes");
   $message                = strip_tags('\"' . htmlspecialchars_decode($quote["quote"] . '\"'));

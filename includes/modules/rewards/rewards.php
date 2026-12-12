@@ -19,7 +19,7 @@ if ($GET["myReward"])
   	  if ($uclass->claimReward($reward['reward_id'], $reward))
   	  {
         	$_SESSION["messenger"] = array("message" => "Reward confirmed and received", "type" => "success");
-       	 $cardinal->redirect($url);
+       	 $cardinal->redirect(URL_C);
   	  } else $errors[] = "An error took place";
     }
 
@@ -37,12 +37,11 @@ if ($GET["myReward"])
         foreach($reward["achievements"] as &$achievement)
           $achievement = $db->where("achievement_id", $achievement)->getOne("achievements", "name, image");
 
-    $reward['components'] = unserialize($reward['components']);
-    $reward['applications'] = unserialize($reward['applications']);
+    $reward['components']   = $reward['components'] ? array_values(unserialize($reward['components'])) : [];
+    $reward['applications'] = $reward['applications'] ? array_filter(unserialize($reward['applications']), function($app) { return $app['app_id']; }) : [];
 
     foreach($reward['components'] as &$component)
       $component = array_merge($component, $db->where('component_id', $component['component_id'])->getOne('components'));
-
     foreach($reward['applications'] as &$app)
       $app = array_merge($app, $db->where('app_id', $app['app_id'])->getOne('applications'));
 
@@ -65,16 +64,17 @@ else
 	  foreach ($rewards as $reward)
 		  $uclass->claimReward($reward['reward_id'], $reward);
 	  $success[] = "Rewards claimed";
-	  $cardinal->redirect($url);
+	  $cardinal->redirect(URL_C);
   }
   $rewards = $db->where('user_id', $user['id'])->getOne('user_rewards', 'count(*) nrr');
 
   $pages                 = new Paginator;
   $pages->items_total    = $rewards['nrr'];
   $pages->paginate();
+  $db->pageLimit = $pages->items_per_page;
 
   $rewards = $db->where("user_id", $user["id"])->orderBy("created", "desc")
-	              ->get("user_rewards", $pages->limit, "title,reward_id,received, created");
+	              ->paginate("user_rewards", $pages->current_page, "title,reward_id,received, created");
   $tVars["rewards"] = $rewards;
   $tVars["display"] = "rewards/rewards.tpl";
 }

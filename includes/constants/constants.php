@@ -1,8 +1,9 @@
 <?php
 /* Nenu Adrian Mircea 2012+ */
-
 	return [
-		'url' => 'https://secretrepublic.net/',
+		'url' => $_SERVER['REQUEST_SCHEME'] .  '://' . $_SERVER['HTTP_HOST'] . str_replace('index.php', '', $_SERVER['SCRIPT_NAME']),
+		'contact_email' => 'undefined@undefined.com',
+		
 		'tutorialSteps' => 20,
 
 		'gridBrowseZone' => 5,
@@ -18,16 +19,19 @@
 		"trainEvery" => 10*60*60,
 		'timeBetweenJobs' => 12 * 60 * 60,
 
+		'recaptcha_site_key' => '', // get key if you would like to activate! https://www.google.com/recaptcha/admin/create
+		'recaptcha_secret_key' => '', // get key if you would like to activate! https://www.google.com/recaptcha/admin/create
+		
 		"smtp_host" => "",
 		"smtp_username" => "",
 		"smtp_password" => "",
 		"smtp_name" => "Secret Republic",
-		"smtp_from" =>"do-not-reply@secretrepublic.net",
+		"smtp_from" =>"undefined@undefined.com",
 		"smtp_secure" => "tls",
 		"smtp_port" =>587,
 
 
-	  "gridNodeSize" => 10,
+	  	"gridNodeSize" => 10,
 		"worldBirth" => 1395530364,
 
 

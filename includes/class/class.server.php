@@ -2,7 +2,7 @@
 
 class Server extends Alpha {
   var $componentNonStackable = array(1 => 'cpu', 2 => 'motherboard', 3 => 'case', 4 => 'power_source');
-  function Server($server_id = false, $server = false) {
+  function __construct($server_id = false, $server = false) {
     parent::__construct();
 
     if ($server)
@@ -153,7 +153,7 @@ class Server extends Alpha {
     }
   }
 
-  function recomputeServerResources($server_id) {
+  function recomputeServerResources($server_id = null) {
     if (!$server_id)
       $server_id = $this->server_id;
     if (!$server_id)

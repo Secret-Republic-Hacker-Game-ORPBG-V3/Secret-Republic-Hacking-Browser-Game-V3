@@ -8,26 +8,28 @@ CARDINAL - ONE OF THE MAIN CLASSES OF THE SYSTEM - N.A.M.
  * Contains everything needed to run the system
  */
 
-include('alpha.class.php');
+require('alpha.class.php');
+$path = dirname(__FILE__);
+$path = explode('/', $path);
+
+unset($path[count($path) - 1], $path[count($path) - 1]);
+
+define('ABSPATH', implode('/', $path) . '/');
 
 class Cardinal extends Alpha {
   function __construct() {
-    global $page, $smarty, $url;
+    global $page, $url;
 
     parent::__construct();
 
     // find absolute path for future inclusions
-    $path = dirname(__FILE__);
-    $path = explode('/', $path);
-
-    unset($path[count($path) - 1], $path[count($path) - 1]);
-
-    define('ABSPATH', implode('/', $path) . '/');
+  
 
     $sek     = md5(time() . time() . time());
 
     $db = require(ABSPATH . 'includes/database_info.php');
     $this->db = new Mysqlidb($db['server_name'], $db['username'], $db['password'], $db['name'], $db['port'], true);
+    $this->db->setTrace (true);
 
     // get current page | not very secure method
     $page = basename($_SERVER['PHP_SELF']);
@@ -38,11 +40,7 @@ class Cardinal extends Alpha {
 
     $this->page_start = array_sum(explode(' ', microtime()));
 
-    $smarty = new Smarty;
-    $smarty->setTemplateDir(ABSPATH . 'templates');
-    $smarty->setCompileDir(ABSPATH . 'includes/templates_c');
-    $smarty->setCacheDir(ABSPATH . 'includes/cache');
-    $smarty->setConfigDir(ABSPATH . 'includes/vendor/smarty/smarty/configs');
+
 
     $this->config = require(ABSPATH . 'includes/constants/constants.php');
 

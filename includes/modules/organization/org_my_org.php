@@ -20,7 +20,7 @@
       $pages->paginate();
 
       $tVars['load']    = 'members';
-      $members                      = $oclass->get_members($pages->limit);
+      $members                      = $oclass->get_members($pages->current_page);
       $tVars['members'] = $members;
 
     } //$GET['view'] == 'members' && $oclass->perms['viewMembers']
@@ -31,7 +31,7 @@
 
       $ranks = $db->where('org_id', $oclass->organization['id'])->get('org_ranks', null, 'name, rank_id');
 
-      $members = $oclass->get_members($oclass->organization);
+      $members = $oclass->get_members();
 
       $tVars['ranks']   = $ranks;
       $tVars['members'] = $members;
@@ -44,7 +44,7 @@
 
         if ($_POST['do']) {
           $oclass->kickMember($member);
-          $cardinal->redirect($url);
+          $cardinal->redirect(URL_C);
         } //$_POST['do']
 
         $tVars['load']   = 'kick_member';
@@ -67,7 +67,7 @@
         $pages->items_per_page = 15;
         $pages->paginate();
 
-        $members = $oclass->get_members($pages->limit);
+        $members = $oclass->get_members($pages->current_page);
 
         $ranks = $db->where('org_id', $oclass->organization['id'])->where('owner_rank', 0)->get('org_ranks', null, 'name, rank_id');
 
@@ -106,11 +106,11 @@
           $uclass->updatePlayer(array('org_group' => $user['org_group']), $member['id']);
           $uclass->updatePlayer(array('org_group' => $defaultRank['rank_id']));
           $oclass->sendMessageToEveryone($message, $title);
-          $cardinal->redirect($url);
+          $cardinal->redirect(URL_C);
 
         }
       }
-      $members = $oclass->get_members("", true);
+      $members = $oclass->get_members(null, true);
 
       $tVars['members'] = $members;
     } //$GET['view'] == 'core' && $oclass->perms['manageOrganization']
@@ -139,12 +139,12 @@
       if ($_POST['quit']) {
 
         $oclass->kickMember($user, true);
-        $cardinal->redirect($url);
+        $cardinal->redirect(URL_C);
       } //$_POST['quit']
     } //$GET['view'] == 'leave' && $oclass->perms['quit']
     elseif($GET['view'] == 'hackingPoints')
     {
-    include ("org_hacking_points.php");
+    require("org_hacking_points.php");
 
     }
 

@@ -11,7 +11,7 @@ class LoginSystem extends Alpha
   private  $failedLoginAttemptsPer = 900;
 
 
-  function LoginSystem()
+  function __construct()
   {
     parent::__construct();
 
@@ -34,7 +34,7 @@ class LoginSystem extends Alpha
 
       $userData =
         $this->db->where('id', $this->user['id'])
-                 ->getOne('users', 'id, username, gavatar, money, organization, rank,
+                 ->getOne('users', 'id, username, gavatar, money, organization, `rank`,
                                     zone, main_node,
                                     zrank, points,
                                     energy, maxEnergy, exp, expNext, level, org_group, tasks,
@@ -178,17 +178,9 @@ class LoginSystem extends Alpha
     return isset($password[3]) && !isset($password[20]);
   } // validatePassword
 
-
-
   function generatePasswordHash($password, $secretCode)
   {
-    $hash[] = md5($password);
-    $hash[] = md5($password . $secretCode);
-    $hash[] = md5($password) . sha1($secretCode . $password) . md5(md5($password));
-    $hash[] = sha1($password . $secretCode . $password);
-    $hash[] = md5($hash[3] . $hash[0] . $hash[1] . $hash[2] . sha1($hash[3] . $hash[2]));
-    $hash[] = sha1($hash[0] . $hash[1] . $hash[2] . $hash[3]) . md5($hash[4] . $hash[4]) . sha1($secretCode);
-    return sha1($hash[0] . $hash[1] . $hash[2] . $hash[3] . $hash[4] . $hash[5] . md5($secretCode));
+    return password_hash($password . $secretCode, PASSWORD_DEFAULT);
   } // generatePasswordHash
 
   function generateSessionUniqueId($password, $secretCode)
@@ -245,8 +237,7 @@ class LoginSystem extends Alpha
 
         if (!$this->errors)
           if ($userCredentials['group_id']) {
-
-            if ($socialLogin || $userCredentials['password'] == $this->generatePasswordHash($password, $userCredentials['pin'])) {
+            if ($socialLogin || password_verify($password , $userCredentials['password'])) {
               $this->startUserSession($userData['id'], $username, $userCredentials, $ip);
 
               $_SESSION['voice'] = 'accessgranted';
@@ -334,13 +325,9 @@ class LoginSystem extends Alpha
   {
 	$session1 = $_COOKIE['sessionhashone'];
 	$session2 = $_COOKIE['sessionhashtwo'];
-	//$session2 = session('session2'];
-	//  die();
 
     if ($session1 != session('session1')) return false;
 
-
-	//if (!$session1 || !$session2) return false;
 
     $userSession = $this->db->where('session', $session2)->getOne('user_session', 'id, user_id');
     if (!$userSession['id']) return false;
@@ -388,7 +375,7 @@ class LoginSystem extends Alpha
 
     session_destroy();
     session_unset();
-    session_start('_sr');
+    session_start();
     add_alert('You have been logged out.');
 
 

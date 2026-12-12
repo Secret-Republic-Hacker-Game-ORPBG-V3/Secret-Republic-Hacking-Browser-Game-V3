@@ -2,7 +2,7 @@
  /**
  */
 
-include('includes/class/registrationSystem.php');
+require("../includes/class/registrationSystem.php");
 $registrationSystem = new RegistrationSystem;
 
 if(!$logged && $_GET['reset'])
@@ -32,7 +32,7 @@ if(!$logged && $_GET['reset'])
 			$cardinal->loginSystem->changeUserPassword($checkCode["user_id"], $_POST['password'], $credentials["pin"]);
 
 			$db->where('reset_id', $checkCode['reset_id'])->update('user_reset_password', array('used' => time()), 1);
-			$_SESSION['success'] = "Password reseted to new value";
+			$_SESSION['success'] = "Password reset to new value";
 
 			if ($cardinal->loginSystem->loginUser(false, $credentials['username'], $_POST['password']))
 				$cardinal->redirect(URL.'dna');
@@ -108,7 +108,7 @@ elseif (!$logged && $GET["forgot"])
 
 				$_SESSION['success'] = "We've sent your details. Please wait up to an hour to receive them.";
 
-				$cardinal->redirect($url);
+				$cardinal->redirect(URL_C);
 			}
   		}
   		else $errors[] = "Could not find ".$_POST['email'].' in our records. <a href="'.URL.'register">Create an account?</a>';

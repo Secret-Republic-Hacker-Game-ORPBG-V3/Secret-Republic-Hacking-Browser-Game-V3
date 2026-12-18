@@ -17,7 +17,7 @@ if (!$war['war_id']) $cardinal->redirect($config['url'].'organization/view/wars'
 
 $page_title = $war['org1_name'] . ' vs ' . $war['org2_name'];
 
-include('includes/class/organizationWars.php');
+require('../includes/class/organizationWars.php');
 $owars = new organizationWars;
 
 $owars->processWar($war);
@@ -29,7 +29,7 @@ $tVars['display'] = 'organization_wars/view_war.tpl';
 
 if ($war['status'] == 2 && $user['organization'])
 {
-  include("class/qclass.php");
+  require("../includes/class/qclass.php");
 
   $orgPrefix = $user['organization'] == $war['org1_id'] ? 'org1' : 'org2';
    
@@ -46,7 +46,7 @@ if ($war['status'] == 2 && $user['organization'])
      
       $taskclass->delete_task_session($user["id"], $fightTask["type"]);
        unset($fightTask);
-       $_SESSION['error'] = 'Mission Failed - "Sometimes by losing a battle you find a new way to win the war." - Donald Trump';
+       $_SESSION['error'] = 'Mission Failed - Sometimes by losing a battle you find a new way to win the war. - Donald Trump';
 		
     }
     
@@ -87,7 +87,6 @@ if ($war['status'] == 2 && $user['organization'])
 					  ->where("? >= q.level", array($user["level"]))
 					  ->orderBy("RAND()")
 					  ->getOne("quests q", "id");
-		//print_R($quest);die();
 		$qclass = new QClass();
 		  $qclass->forceStartQuest($quest['id'], 30);
 

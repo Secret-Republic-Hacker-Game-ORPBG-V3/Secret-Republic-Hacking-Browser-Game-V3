@@ -3,27 +3,7 @@
 	<canvas id="can" class="transparent_class"></canvas>
 </div>
 <script src="{$config.url}layout/js/crazyIntro.js"></script>
- {if $showVideo} {include file="dialogs/osx_dialog_box.tpl" id='introVideo' title='SECRET REPUBLIC' content='
-<div class="text-center">
-	<iframe class=" alphaGlow" src="http://www.youtube.com/embed/6thfiGb-b7c?origin=http://secretrepublic.net&amp;controls=0&amp;autohide=2&amp;modestbranding=1&amp;showinfo=0&autoplay=false" frameborder="0" style="width:100%;height:250px;">
-	</iframe>
-	<h3>
-	<a href="https://www.facebook.com/theSecretRepublic" target="_blank"><i class="fa fa-facebook"></i></a>
-	 <a href="https://twitter.com/iSecretRepublic" target="_blank"><i class="fa fa-twitter"></i></a>
-	<a href="https://www.youtube.com/user/TheSecretRepublicCom/" target="_blank"><i class="fa fa-youtube"></i></a>
-	</h3>
-</div>
-<div class="row">
-	<div class="col-xs-7">
-		<button type="button" data-dismiss="modal">HOME</button>
-	</div>
-	<div class="col-xs-5">
-		<a href="{$config.url}register"><button type="button">JOIN US</button></a>
-	</div>
-</div>
- '}
-<script type="text/javascript">$(window).load(function(){ $('#myModalintroVideo').modal('show'); });</script>
- {/if}
+ 
 <div class="row text-center" style="margin-top: 50px;">
 	<div class="col-md-4 col-xs-10 col-sm-9 inline mb10 nofloat">
 <br/><br/>
@@ -49,10 +29,7 @@
 				</div>
 				<br/>
 			</div>
-			<div class="alert alert-warning text-center">
-					This game version is being deprecated. <br/>
-					Try out the new <a href="http://alpha.secretrepublic.net">Secret Republic Alpha</a> (iOS app available). Send us your feedback and we'll keep adding content.
-			</div>
+			<div class="alert alert-info text-center"><strong> <a href="https://github.com/nenuadrian/Secret-Republic-Hacking-Browser-Game-V3" target="_blank">Open Source framework of this game on GitHub</a></strong></div>
 
 		</div>
 
@@ -88,14 +65,5 @@
 </div>
 
 
-
-<div class="row-fluid text-center">
-	<iframe  class="youtubeIntro alphaGlow " src="https://www.youtube.com/embed/?list=PLHxmav9PZJKaiBGqv_2gOxpGhKmtY3j7V&loop=1&origin=http://secretrepublic.net&autohide=1&modestbranding=1&showinfo=0" frameborder="0" style="max-width:25%"></iframe>
-
-
-	<iframe class=" alphaGlow" src="https://www.youtube.com/embed/6thfiGb-b7c?origin=http://secretrepublic.net&amp;controls=0&amp;autohide=2&amp;modestbranding=1&amp;showinfo=0" frameborder="0" style="max-width:30%;height:170px;margin:10px">
-	</iframe>
-	<iframe class="youtubeIntro alphaGlow" src="https://www.youtube.com/embed/JE1-Mew1N-E?origin=http://secretrepublic.net&amp;controls=0&amp;autohide=2&amp;modestbranding=1&amp;showinfo=0" frameborder="0" style="max-width:25%">
-	</iframe>
 <br/><br/><br/><br/>
-</div>
+

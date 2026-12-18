@@ -1,6 +1,5 @@
 <?php
  /**
- 	Created by Nenu Adrian ~ 2012 ~ http://nenuadrian.com
  */
 
 
@@ -8,7 +7,7 @@
 $cardinal->mustLogin();
 
 
-require_once('../includes/class//abclass.php');
+require_once('../includes/class/abclass.php');
 
 	$page_title="Abilities";
 
@@ -52,7 +51,7 @@ require_once('../includes/class//abclass.php');
 			  $uclass->spendAlphaCoins(1, "Reduce ability waiting");
 			  $db->where('id', $abtask['id'])->update('tasks', array('totalSeconds' => $abtask['totalSeconds'] - 60*60));
 			  $success = "Time reduction applied";
-			  $cardinal->redirect($url);
+			  $cardinal->redirect(URL_C);
 		  }
 	  }
 

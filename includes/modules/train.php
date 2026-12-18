@@ -2,8 +2,8 @@
 
 define('cardinal_system', true);
 $cardinal->mustLogin();
-require_once('includes/header.php');
-require_once('../includes/class//tclass.php');
+require_once('../includes/header.php');
+require_once('../includes/class/tclass.php');
 
   $page_title="Training facility";
 
@@ -19,7 +19,7 @@ require_once('../includes/class//tclass.php');
     }
     else
 	{
-	//include("class/gclass.php");
+	//require("../includes/class/gclass.php");
 	//$game = new Game();
 		
 	if ($trainTask['dataid'] == 1)
@@ -53,7 +53,7 @@ require_once('../includes/class//tclass.php');
 			}
 			 
           }  
-		  $cardinal->redirect($url);
+		  $cardinal->redirect(URL_C);
       }
 	  $tVars["captcha"] = $cardinal->generate_captcha_box();
     }
@@ -70,7 +70,7 @@ require_once('../includes/class//tclass.php');
 			
 			if ($answered)
 			{
-				include('includes/class/gclass.php');
+				require('../includes/class/gclass.php');
 				$game = new Game();
 				$trainTask['steps']--;
 				if ($trainTask['steps'] <= 0)
@@ -104,7 +104,7 @@ require_once('../includes/class//tclass.php');
 			
 			$dataUpdate = array("data" => $task);
 			$taskclass->updateTask($trainTask['id'], $dataUpdate);
-			$cardinal->redirect($url);
+			$cardinal->redirect(URL_C);
 		}
 	}
 	}
@@ -167,7 +167,7 @@ if(!$tclass->trainTask){
 		  else
 		{
 		
-			include('includes/class/gclass.php');
+			require('../includes/class/gclass.php');
 			$game = new Game();
 			
 			switch ($difficulty)
@@ -193,7 +193,7 @@ if(!$tclass->trainTask){
 		$task['difficulty'] = $difficulty;
 		$taskclass->add_task_session($user["id"], 9, $takes, $task, $game_type);
         $_SESSION['voice'] = 'training_initiated';
-        $cardinal->redirect($url);
+        $cardinal->redirect(URL_C);
       
       }
     

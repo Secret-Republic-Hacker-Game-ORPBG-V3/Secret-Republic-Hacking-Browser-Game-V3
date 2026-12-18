@@ -1,7 +1,7 @@
 <?php
 class Abilities extends Alpha {
 
-  function Abilities() {
+  function __construct() {
 
     parent::__construct();
     global $userData;
@@ -23,8 +23,8 @@ class Abilities extends Alpha {
 
 
     }
-    require_once('includes/constants/abilities.php');
-    $this->abilities = $abilities;
+    require_once('../includes/constants/abilities.php');
+    $this->abilities = abilities($userAbilities, $userData);
 
 
     if ($this->user['id']) {

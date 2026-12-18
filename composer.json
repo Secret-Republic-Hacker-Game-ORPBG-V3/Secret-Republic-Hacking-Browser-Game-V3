@@ -2,16 +2,18 @@
     "name": "nenuadrian/secretrepublic",
     "description": "Version 3",
     "type": "project",
-    "license": "CC BY-SA 3.0 License",
+    "license": "CC-BY-SA-3.0",
+    "homepage": "https://secretrepublic-v3.nenuadrian.com/",
     "authors": [
         {
-            "name": "Adrian",
+            "name": "Adrian Nenu",
             "email": "adrian.nenu@gmail.com"
         }
     ],
     "require": {
-      "danielstjules/php-pretty-datetime": "dev-master",
-        "smarty/smarty": "^3.1",
+        "google/recaptcha": "^1.2",
+        "danielstjules/php-pretty-datetime": "dev-master",
+        "smarty/smarty": "^5.9",
         "mobiledetect/mobiledetectlib": "^2.8",
         "joshcam/mysqli-database-class": "dev-master",
         "phpmailer/phpmailer": "^6.0",
@@ -19,5 +21,13 @@
     },
     "config": {
         "vendor-dir": "includes/vendor"
+    },
+    "scripts": {
+        "lint": "./includes/vendor/bin/phplint --exclude=vendor --no-cache -v",
+        "test": "./includes/vendor/bin/phpunit tests"
+    },
+    "require-dev": {
+        "overtrue/phplint": "^5.3",
+        "phpunit/phpunit": "^9.5"
     }
 }
